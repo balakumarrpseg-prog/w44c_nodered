@@ -5,3 +5,6 @@
 !/flows.json
 __pycache__/
 *.pyc
+
+# Trained model files (too big for GitHub, regenerate with train_sensor_model.py)
+*.joblib

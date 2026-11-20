@@ -22,11 +22,11 @@ from generate_heatmaps_cfd1 import CMAP, QUANTITIES
 
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    os.chdir(script_dir)  # always run with the scripts folder as working directory
+    os.chdir(script_dir)  # always run with the W44C folder as working directory
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cfd', default=os.path.join(script_dir, 'CFD1_data.csv'), help='Path to CFD1_data.csv')
-    default_out = os.path.normpath(os.path.join(script_dir, '..', '..', 'static'))
+    parser.add_argument('--cfd', default=os.path.join(script_dir, 'data', 'CFD1_data.csv'), help='Path to CFD1_data.csv')
+    default_out = os.path.normpath(os.path.join(script_dir, '..', 'static'))
     parser.add_argument('--outdir', default=default_out, help='Directory to save the image')
     args = parser.parse_args()
 

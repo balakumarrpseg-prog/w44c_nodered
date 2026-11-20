@@ -4,10 +4,10 @@ import sys
 import pandas as pd
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-os.chdir(SCRIPT_DIR)  # always run with the scripts folder as working directory
+os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
 
-# W44C folder = parent of the scripts folder (holds logs/ and output/)
-BASE = os.path.dirname(SCRIPT_DIR)
+# W44C folder = this script's folder (holds logs/ and data/)
+BASE = SCRIPT_DIR
 csv_files = sorted(glob.glob(os.path.join(BASE, "logs", "sensor_data*.csv")))
 if not csv_files:
     raise SystemExit("No log files found")
@@ -54,5 +54,5 @@ out = device_df.copy()
 for c in ("first_timestamp", "last_timestamp"):
     out[c] = out[c].dt.strftime("%Y-%m-%d %H:%M:%S")
 
-out.to_csv(os.path.join(SCRIPT_DIR, "device_summary.csv"), index=False)
+out.to_csv(os.path.join(SCRIPT_DIR, "data", "device_summary.csv"), index=False)
 print(out.to_json(orient="records"))

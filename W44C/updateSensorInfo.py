@@ -1,12 +1,14 @@
 """
 updateSensorInfo.py
 
-Reads the sensor log and updates SensorInfo.csv with the most recent reading
-of each sensor.
+Reads the sensor log and updates SensorInfoRaw.csv with the most recent reading
+of each sensor, then copies SensorInfoRaw.csv to SensorInfo.csv (the file the
+heatmaps read).  The AI counterpart is updateSensorInfoAI.py.
 
-    Log  (input) : ..\\logs\\sensor_data.csv   columns: device,timestamp,co2,temp,hum,bat
-    SensorInfo   : SensorInfo.csv (same folder as this script)
-                   columns: Sensor,x-coordinate,y-coordinate,T,H,Co2,timestamp
+    Log  (input)   : logs/sensor_data.csv   columns: device,timestamp,co2,temp,hum,bat
+    SensorInfoRaw  : data/SensorInfoRaw.csv  (master layout + measured values)
+                     columns: Sensor,x-coordinate,y-coordinate,key,T,H,Co2,timestamp
+    SensorInfo     : data/SensorInfo.csv     (output: copy of SensorInfoRaw.csv)
 
 Mapping: log device "NWS5" -> Sensor 5 in SensorInfo.csv.
   T          <- temp
@@ -15,23 +17,25 @@ Mapping: log device "NWS5" -> Sensor 5 in SensorInfo.csv.
   timestamp  <- timestamp of that latest reading (as written in the log)
 
 Sensors with no reading in the log keep their old values (new columns stay blank).
-Devices in the log that are not in SensorInfo.csv are ignored (and listed).
+Devices in the log that are not in SensorInfoRaw.csv are ignored (and listed).
 
 Usage:
-    python updateSensorInfo.py [--log PATH] [--sensors PATH]
+    python updateSensorInfo.py [--log PATH] [--sensors PATH] [--active PATH]
 """
 import argparse
 import os
 import re
+import shutil
 import sys
 
 import pandas as pd
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-os.chdir(SCRIPT_DIR)  # always run with the scripts folder as working directory
+os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
 
-DEFAULT_LOG = os.path.normpath(os.path.join(SCRIPT_DIR, '..', 'logs', 'sensor_data.csv'))
-DEFAULT_SENSORS = os.path.join(SCRIPT_DIR, 'SensorInfo.csv')
+DEFAULT_LOG = os.path.normpath(os.path.join(SCRIPT_DIR, 'logs', 'sensor_data.csv'))
+DEFAULT_SENSORS = os.path.join(SCRIPT_DIR, 'data', 'SensorInfoRaw.csv')
+DEFAULT_ACTIVE = os.path.join(SCRIPT_DIR, 'data', 'SensorInfo.csv')
 TS_FORMAT = '%Y-%m-%d %H:%M:%S'  # e.g. 2026-11-03 17:17:39
 
 NEW_COLUMNS = ['T', 'H', 'Co2', 'timestamp']
@@ -68,9 +72,10 @@ def load_latest_readings(log_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Update SensorInfo.csv from sensor_data.csv')
+    parser = argparse.ArgumentParser(description='Update SensorInfoRaw.csv from sensor_data.csv')
     parser.add_argument('--log', default=DEFAULT_LOG, help='Path to sensor_data.csv')
-    parser.add_argument('--sensors', default=DEFAULT_SENSORS, help='Path to SensorInfo.csv')
+    parser.add_argument('--sensors', default=DEFAULT_SENSORS, help='Path to SensorInfoRaw.csv')
+    parser.add_argument('--active', default=DEFAULT_ACTIVE, help='Path to SensorInfo.csv (copy target)')
     args = parser.parse_args()
 
     if not os.path.isfile(args.log):
@@ -110,7 +115,7 @@ def main():
     info['Co2'] = pd.to_numeric(info['Co2'], errors='coerce').round().astype('Int64')
 
     # Fixed column order, any extra columns kept at the end
-    base = ['Sensor', 'x-coordinate', 'y-coordinate'] + NEW_COLUMNS
+    base = ['Sensor', 'x-coordinate', 'y-coordinate'] + (['key'] if 'key' in info.columns else []) + NEW_COLUMNS
     extra = [c for c in info.columns if c not in base]
     info = info[base + extra]
 
@@ -118,6 +123,9 @@ def main():
     tmp_path = args.sensors + '.tmp'
     info.to_csv(tmp_path, index=False)
     os.replace(tmp_path, args.sensors)
+    tmp_active = args.active + '.tmp'
+    shutil.copyfile(args.sensors, tmp_active)
+    os.replace(tmp_active, args.active)
 
     print(f'Updated {len(updated)} sensor(s): {updated}')
     if no_data:
@@ -125,6 +133,7 @@ def main():
     if unknown:
         print(f'In log but not in SensorInfo (ignored): {unknown}')
     print(f'Saved {args.sensors}')
+    print(f'Copied to {args.active}')
 
 
 if __name__ == '__main__':
