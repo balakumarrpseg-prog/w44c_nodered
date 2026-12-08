@@ -40,17 +40,25 @@
         "env": []
     },
     {
-        "id": "772c15a29ac21719",
+        "id": "de61aabddd1097aa",
         "type": "tab",
-        "label": "trash",
+        "label": "3D Room",
         "disabled": false,
-        "info": "",
+        "info": "Data for the 3D room page (static/room3d.html).\nGET /sensors returns data/SensorInfo.csv as JSON plus the AI mode flag.",
         "env": []
     },
     {
         "id": "dd02aa3f73b66140",
         "type": "tab",
-        "label": "Flow 1",
+        "label": "AI Validation",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "772c15a29ac21719",
+        "type": "tab",
+        "label": "trash",
         "disabled": false,
         "info": "",
         "env": []
@@ -68,8 +76,8 @@
         ],
         "showPathInSidebar": false,
         "headerContent": "page",
-        "navigationStyle": "fixed",
-        "titleBarStyle": "default",
+        "navigationStyle": "icon",
+        "titleBarStyle": "hidden",
         "showReconnectNotification": true,
         "notificationDisplayTime": 1,
         "showDisconnectNotification": true,
@@ -147,10 +155,10 @@
         "page": "e6aca057ee920b65",
         "width": 2,
         "height": 1,
-        "order": 1,
+        "order": 7,
         "showTitle": false,
         "className": "",
-        "visible": "true",
+        "visible": false,
         "disabled": "false",
         "groupType": "default"
     },
@@ -161,21 +169,7 @@
         "page": "e6aca057ee920b65",
         "width": 2,
         "height": 1,
-        "order": 3,
-        "showTitle": false,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default"
-    },
-    {
-        "id": "09a75e9427e7470a",
-        "type": "ui-group",
-        "name": "furture",
-        "page": "e6aca057ee920b65",
-        "width": 8,
-        "height": 1,
-        "order": 2,
+        "order": 4,
         "showTitle": false,
         "className": "",
         "visible": "true",
@@ -189,7 +183,7 @@
         "page": "e6aca057ee920b65",
         "width": "9",
         "height": 1,
-        "order": 5,
+        "order": 6,
         "showTitle": false,
         "className": "",
         "visible": false,
@@ -203,7 +197,7 @@
         "type": "ui-spacer",
         "group": "8d6957f19cd67a9d",
         "name": "spacer",
-        "order": 2,
+        "order": 3,
         "width": 1,
         "height": 1,
         "className": ""
@@ -358,17 +352,6 @@
         "groupType": "default"
     },
     {
-        "id": "c55155f04335ca43",
-        "type": "ui-spacer",
-        "group": "09a75e9427e7470a",
-        "name": "spacer",
-        "tooltip": "",
-        "order": 15,
-        "width": "8",
-        "height": 1,
-        "className": ""
-    },
-    {
         "id": "7c7a0a7196ecb3e3",
         "type": "ui-page",
         "name": "C02",
@@ -424,12 +407,12 @@
     {
         "id": "8e293de994d04549",
         "type": "ui-group",
-        "name": "Settings",
+        "name": "Prediction",
         "page": "e6aca057ee920b65",
-        "width": 6,
+        "width": 12,
         "height": 1,
-        "order": 4,
-        "showTitle": true,
+        "order": 5,
+        "showTitle": false,
         "className": "",
         "visible": "true",
         "disabled": "false",
@@ -534,31 +517,132 @@
         "tab": ""
     },
     {
-        "id": "cf9164d970216d4b",
-        "type": "ui-template",
-        "z": "4cf08c6380837666",
-        "group": "eb960b051f18c793",
-        "page": "",
-        "ui": "",
-        "name": "T",
-        "order": 2,
-        "width": "2",
-        "height": "3",
-        "head": "",
-        "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      🌡 Temperature\n    </p>\n    <p style=\"font-size: 2.5rem; font-weight: bold; margin: 0 0 8px 0;\">\n      {{ msg.payload.value }} <span style=\"font-size: 1rem; font-weight: normal;\">°C</span>\n    </p>\n\n    <div style=\"background: #e0e0e0; border-radius: 4px; height: 8px; margin-bottom: 4px;\">\n      <div :style=\"{\n        width: ((msg.payload.value - 15) / 20 * 100) + '%',\n        background: msg.payload.color,\n        height: '100%',\n        borderRadius: '4px',\n        transition: 'all 0.5s ease'\n      }\"></div>\n    </div>\n\n    <div style=\"display: flex; justify-content: space-between; font-size: 0.7rem; color: grey; margin-bottom: 6px;\">\n      <span>15°C</span><span>35°C</span>\n    </div>\n    <span :style=\"{\n        background: msg.payload.color + '22',\n        color: msg.payload.color,\n        fontSize: '0.8rem',\n        padding: '2px 10px',\n        borderRadius: '6px'\n      }\">\n        {{ msg.payload.status }}\n      </span>\n\n  </div>\n</template>",
-        "noerr": 0,
-        "storeOutMessages": true,
-        "passthru": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
+        "id": "a861422f8c99d2b9",
+        "type": "ui-group",
+        "name": "MAIN",
+        "page": "e6aca057ee920b65",
+        "width": "10",
+        "height": 1,
+        "order": 3,
+        "showTitle": false,
         "className": "",
-        "x": 750,
-        "y": 140,
-        "wires": [
-            [
-                "31c72e919558d10c"
-            ]
-        ]
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2541f877c7ff9276",
+        "type": "ui-spacer",
+        "group": "8e293de994d04549",
+        "name": "spacer",
+        "order": 4,
+        "width": 9,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "2943f3ccc9a9bcfe",
+        "type": "ui-group",
+        "name": "header",
+        "page": "e6aca057ee920b65",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "false",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2542c469028cfc59",
+        "type": "ui-spacer",
+        "group": "2943f3ccc9a9bcfe",
+        "name": "spacer",
+        "order": 10,
+        "width": 7,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "2543552df0610d46",
+        "type": "ui-spacer",
+        "group": "2943f3ccc9a9bcfe",
+        "name": "spacer",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "254366fd235f39db",
+        "type": "ui-spacer",
+        "group": "2943f3ccc9a9bcfe",
+        "name": "spacer",
+        "order": 11,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "25453e2b40242a47",
+        "type": "ui-spacer",
+        "group": "8e293de994d04549",
+        "name": "spacer",
+        "order": 2,
+        "width": 9,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "2545400a64bf67f8",
+        "type": "ui-spacer",
+        "group": "8e293de994d04549",
+        "name": "spacer",
+        "order": 5,
+        "width": 9,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "25454c944d8fca92",
+        "type": "ui-spacer",
+        "group": "8e293de994d04549",
+        "name": "spacer",
+        "order": 6,
+        "width": 9,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "2545b3c9ac567e1f",
+        "type": "ui-spacer",
+        "group": "2943f3ccc9a9bcfe",
+        "name": "spacer",
+        "order": 16,
+        "width": 2,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "338e95ce251d2d89",
+        "type": "ui-group",
+        "name": "controls",
+        "page": "e6aca057ee920b65",
+        "width": "1",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": false,
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
     },
     {
         "id": "aba511714bafa0c7",
@@ -586,59 +670,6 @@
         "wires": [
             [
                 "f408de8c66d99f95"
-            ]
-        ]
-    },
-    {
-        "id": "e131b78bac5b1f4a",
-        "type": "ui-template",
-        "z": "4cf08c6380837666",
-        "group": "eb960b051f18c793",
-        "page": "",
-        "ui": "",
-        "name": "H",
-        "order": 3,
-        "width": "2",
-        "height": "3",
-        "head": "",
-        "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      💧 Humidity\n    </p>\n    <p style=\"font-size: 2.5rem; font-weight: bold; margin: 0 0 8px 0;\">\n      {{ msg.payload.value }} <span style=\"font-size: 1rem; font-weight: normal;\">%</span>\n    </p>\n    \n  <div style=\"background: #e0e0e0; border-radius: 4px; height: 8px; margin-bottom: 4px;\">\n    <div :style=\"{\n      width: (msg.payload.value / 100 * 100) + '%',\n      background: msg.payload.color,\n      height: '100%',\n      borderRadius: '4px',\n      transition: 'all 0.5s ease'\n    }\"></div>\n  </div>\n\n    <div style=\"display: flex; justify-content: space-between; font-size: 0.7rem; color: grey; margin-bottom: 6px;\">\n      <span>15°C</span><span>35°C</span>\n    </div>\n    <span :style=\"{\n        background: msg.payload.color + '22',\n        color: msg.payload.color,\n        fontSize: '0.8rem',\n        padding: '2px 10px',\n        borderRadius: '6px'\n      }\">\n        {{ msg.payload.status }}\n      </span>\n\n  </div>\n</template>",
-        "storeOutMessages": true,
-        "passthru": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
-        "className": "",
-        "x": 750,
-        "y": 200,
-        "wires": [
-            [
-                "e77949f0a198dff4"
-            ]
-        ]
-    },
-    {
-        "id": "fdebce26538a2b9b",
-        "type": "ui-template",
-        "z": "4cf08c6380837666",
-        "group": "eb960b051f18c793",
-        "page": "",
-        "ui": "",
-        "name": "C",
-        "order": 4,
-        "width": "2",
-        "height": "3",
-        "head": "",
-        "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      ☁ CO₂\n    </p>\n    <p style=\"font-size: 2.5rem; font-weight: bold; margin: 0 0 8px 0;\">\n      {{ msg.payload.value }} <span style=\"font-size: 1rem; font-weight: normal;\">ppm</span>\n    </p>\n\n    <div style=\"background: #e0e0e0; border-radius: 4px; height: 8px; margin-bottom: 4px;\">\n      <div :style=\"{\n        width: Math.max(0, Math.min(100, (msg.payload.value - 300) / 1300 * 100)) + '%',\n        background: msg.payload.color,\n        height: '100%',\n        borderRadius: '4px',\n        transition: 'all 0.5s ease'\n      }\"></div>\n    </div>\n\n    <div style=\"display: flex; justify-content: space-between; font-size: 0.7rem; color: grey; margin-bottom: 6px;\">\n      <span>300</span><span>1600 ppm</span>\n    </div>\n\n    <span :style=\"{\n        background: msg.payload.color + '22',\n        color: msg.payload.color,\n        fontSize: '0.8rem',\n        padding: '2px 10px',\n        borderRadius: '6px'\n      }\">\n        {{ msg.payload.status }}\n      </span>\n  </div>\n</template>\n",
-        "noerr": 0,
-        "storeOutMessages": true,
-        "passthru": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
-        "className": "",
-        "x": 750,
-        "y": 260,
-        "wires": [
-            [
-                "21eaa11cc6eaac97"
             ]
         ]
     },
@@ -677,8 +708,8 @@
         "removeOlderPoints": "30",
         "colors": [
             "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
+            "#7aa7c7",
+            "#e0a070",
             "#2ca02c",
             "#a347e1",
             "#d62728",
@@ -698,7 +729,7 @@
         "height": "3",
         "className": "",
         "interpolation": "smooth",
-        "x": 930,
+        "x": 790,
         "y": 140,
         "wires": [
             []
@@ -739,8 +770,8 @@
         "removeOlderPoints": "30",
         "colors": [
             "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
+            "#7aa7c7",
+            "#e0a070",
             "#2ca02c",
             "#a347e1",
             "#d62728",
@@ -760,7 +791,7 @@
         "height": 3,
         "className": "",
         "interpolation": "smooth",
-        "x": 930,
+        "x": 790,
         "y": 200,
         "wires": [
             []
@@ -801,8 +832,8 @@
         "removeOlderPoints": "30",
         "colors": [
             "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
+            "#7aa7c7",
+            "#e0a070",
             "#2ca02c",
             "#a347e1",
             "#d62728",
@@ -822,7 +853,7 @@
         "height": 3,
         "className": "",
         "interpolation": "smooth",
-        "x": 930,
+        "x": 790,
         "y": 260,
         "wires": [
             []
@@ -832,15 +863,16 @@
         "id": "752304eee377c7fd",
         "type": "ui-template",
         "z": "4cf08c6380837666",
-        "group": "09a75e9427e7470a",
+        "group": "8e293de994d04549",
         "page": "",
         "ui": "",
         "name": "Predictions",
-        "order": 10,
-        "width": 4,
+        "order": 3,
+        "width": 3,
         "height": 3,
         "head": "",
         "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px;\">\n\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 12px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      ⏱ Prediction — {{ msg.payload.horizon }} min ahead\n    </p>\n\n    <div style=\"display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;\">\n      <span style=\"width: 100px;\">Temperature</span>\n      <span :style=\"{ color: msg.payload.temp.delta >= 0 ? '#D85A30' : '#1D9E75', flex: 1 }\">\n        {{ msg.payload.temp.delta >= 0 ? '▲' : '▼' }} {{ Math.abs(msg.payload.temp.delta).toFixed(1) }} °C → {{ msg.payload.temp.predicted }} °C\n      </span>\n      <span :style=\"{\n        fontSize: '0.75rem', padding: '2px 8px', borderRadius: '6px', marginLeft: '6px', minWidth: '55px', textAlign: 'center',\n        background: msg.payload.temp.note === 'watch' ? '#fff3e0' : '#e8f5e9',\n        color: msg.payload.temp.note === 'Alert' ? '#EF9F27' : '#1D9E75'\n      }\">{{ msg.payload.temp.note }}</span>\n    </div>\n\n    <div style=\"display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;\">\n      <span style=\"width: 100px;\">Humidity</span>\n      <span :style=\"{ color: msg.payload.hum.delta >= 0 ? '#D85A30' : '#1D9E75', flex: 1 }\">\n        {{ msg.payload.hum.delta >= 0 ? '▲' : '▼' }} {{ Math.abs(msg.payload.hum.delta).toFixed(1) }} % → {{ msg.payload.hum.predicted }} %\n      </span>\n      <span :style=\"{\n        fontSize: '0.75rem', padding: '2px 8px', borderRadius: '6px', marginLeft: '6px', minWidth: '55px', textAlign: 'center',\n        background: msg.payload.hum.note === 'watch' ? '#fff3e0' : '#e8f5e9',\n        color: msg.payload.hum.note === 'Alert' ? '#EF9F27' : '#1D9E75'\n      }\">{{ msg.payload.hum.note }}</span>\n    </div>\n\n    <div style=\"display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 0.9rem;\">\n      <span style=\"width: 100px;\">CO₂</span>\n      <span :style=\"{ color: msg.payload.co2.delta >= 0 ? '#D85A30' : '#1D9E75', flex: 1 }\">\n        {{ msg.payload.co2.delta >= 0 ? '▲' : '▼' }} {{ Math.abs(msg.payload.co2.delta).toFixed(0) }} ppm → {{ msg.payload.co2.predicted }} ppm\n      </span>\n      <span :style=\"{\n        fontSize: '0.75rem', padding: '2px 8px', borderRadius: '6px', marginLeft: '6px', minWidth: '55px', textAlign: 'center',\n        background: msg.payload.co2.note === 'watch' ? '#fff3e0' : '#e8f5e9',\n        color: msg.payload.co2.note === 'Alert' ? '#EF9F27' : '#1D9E75'\n      }\">{{ msg.payload.co2.note }}</span>\n    </div>\n\n  </div>\n</template>",
+        "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
         "resendOnRefresh": true,
@@ -930,15 +962,16 @@
         "id": "e5abd0cf75ad5d76",
         "type": "ui-template",
         "z": "4cf08c6380837666",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "page": "",
         "ui": "",
         "name": "alert",
-        "order": 3,
-        "width": 6,
-        "height": null,
+        "order": 17,
+        "width": 5,
+        "height": 1,
         "head": "",
-        "format": "<template>\n  <div style=\"padding: 0.75rem 1rem; border: 1px solid #ffe0b2; border-radius: 10px; background: #fff8f0; color: #E65100; font-size: 0.9rem;\">\n    ⚠ CO₂ rising — predicted to reach 900 ppm in 4 min. Consider increasing ventilation.\n  </div>\n</template>",
+        "format": "<template>\n  <div style=\"padding: 0.75rem 1rem; border: 1px solid #ffe0b2; border-radius: 10px; background: #fff8f0; color: #E65100; font-size: 0.9rem; text-align: right;\">\n    ⚠ CO₂ rising — predicted to reach 900 ppm in 4 min. Consider increasing ventilation.\n  </div>\n</template>\n",
+        "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
         "resendOnRefresh": true,
@@ -1047,7 +1080,7 @@
         "page": "",
         "ui": "",
         "name": "webcam",
-        "order": 5,
+        "order": 6,
         "width": 2,
         "height": "4",
         "head": "",
@@ -1058,25 +1091,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 440,
+        "x": 420,
         "y": 680,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "7c06862e7be69b76",
-        "type": "ui-markdown",
-        "z": "4cf08c6380837666",
-        "group": "09a75e9427e7470a",
-        "name": "Setpoints",
-        "order": 4,
-        "width": 6,
-        "height": 1,
-        "content": "<div style=\"margin-top: -0px;\">\n\n### Setpoints\n\n</div>",
-        "className": "",
-        "x": 880,
-        "y": 500,
         "wires": [
             []
         ]
@@ -1085,11 +1101,11 @@
         "id": "82bc3905200986f3",
         "type": "ui-dropdown",
         "z": "4cf08c6380837666",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "name": "",
         "label": " Prediction Horizon (min) :",
         "tooltip": "",
-        "order": 5,
+        "order": 8,
         "width": 2,
         "height": "1",
         "passthru": false,
@@ -1182,7 +1198,7 @@
         "type": "function",
         "z": "4cf08c6380837666",
         "name": "COO",
-        "func": "let raw = parseFloat(msg.payload?.co2);\nif (isNaN(raw)) return null;\n\nlet last = context.get('lastCO2') ?? raw;\nlet value = Math.round(raw);\nlet delta = value - last;\ncontext.set('lastCO2', value);\n\nlet status, color;\nif (value < 600) { status = \"Excellent\"; color = '#1D9E75'; }\nelse if (value <= 800) { status = \"Good\"; color = '#2E7D32'; }\nelse if (value <= 1200) { status = \"Needs Ventilation\"; color = '#EF9F27'; }\nelse { status = \"Dangerous\"; color = '#D85A30'; }\n\nmsg.payload = { value, delta, status, color };\nreturn msg;",
+        "func": "// Room trend: average / min / max of the latest reading of each sensor placed in the room\nconst SENSORS = [5, 7, 9, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21];  // sensors placed in the room (SensorInfoRaw.csv)\nconst FRESH_MIN = 15;   // a sensor silent for longer than this is left out\nconst FIELD = 'co2';\nconst DECIMALS = 0;\n\nconst id = parseInt(String(msg.payload?.device ?? msg.payload?.deviceId ?? '').replace(/\\D/g, ''), 10);\nconst v = parseFloat(msg.payload?.[FIELD]);\nif (!SENSORS.includes(id) || isNaN(v)) return null;\n\nconst latest = context.get('latest') || {};\nconst now = Date.now();\nlatest[id] = { v, t: now };\ncontext.set('latest', latest);\n\nconst vals = SENSORS.map(s => latest[s])\n    .filter(r => r && now - r.t <= FRESH_MIN * 60000)\n    .map(r => r.v);\nconst round = x => Number(x.toFixed(DECIMALS));\nconst avg = vals.reduce((a, b) => a + b, 0) / vals.length;\n\nreturn [[\n    { topic: 'Average', payload: { value: round(avg) } },\n  //  { topic: 'Min', payload: { value: round(Math.min(...vals)) } },\n   // { topic: 'Max', payload: { value: round(Math.max(...vals)) } },\n]];\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1193,7 +1209,7 @@
         "y": 260,
         "wires": [
             [
-                "fdebce26538a2b9b"
+                "21eaa11cc6eaac97"
             ]
         ]
     },
@@ -1202,7 +1218,7 @@
         "type": "function",
         "z": "4cf08c6380837666",
         "name": "T",
-        "func": "let raw = parseFloat(msg.payload?.temp);\nif (isNaN(raw)) return null;\n\nlet last = context.get('lastT') ?? raw;\nlet value = Number(raw.toFixed(1));\nlet delta = Number((value - last).toFixed(1));\ncontext.set('lastT', value);\n\nlet status, color;\nif (value < 20) { status = \"Cold\"; color = '#2196f3'; }\nelse if (value <= 26) { status = \"Comfortable\"; color = '#4caf50'; }\nelse if (value <= 28) { status = \"Warm\"; color = '#ff9800'; }\nelse { status = \"Hot\"; color = '#f44336'; }\n\nmsg.payload = { value, delta, status, color };\nreturn msg;\n",
+        "func": "// Room trend: average / min / max of the latest reading of each sensor placed in the room\nconst SENSORS = [5, 7, 9, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21];  // sensors placed in the room (SensorInfoRaw.csv)\nconst FRESH_MIN = 15;   // a sensor silent for longer than this is left out\nconst FIELD = 'temp';\nconst DECIMALS = 1;\n\nconst id = parseInt(String(msg.payload?.device ?? msg.payload?.deviceId ?? '').replace(/\\D/g, ''), 10);\nconst v = parseFloat(msg.payload?.[FIELD]);\nif (!SENSORS.includes(id) || isNaN(v)) return null;\n\nconst latest = context.get('latest') || {};\nconst now = Date.now();\nlatest[id] = { v, t: now };\ncontext.set('latest', latest);\n\nconst vals = SENSORS.map(s => latest[s])\n    .filter(r => r && now - r.t <= FRESH_MIN * 60000)\n    .map(r => r.v);\nconst round = x => Number(x.toFixed(DECIMALS));\nconst avg = vals.reduce((a, b) => a + b, 0) / vals.length;\n\nreturn [[\n    { topic: 'Average', payload: { value: round(avg) } },\n]];\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1213,7 +1229,7 @@
         "y": 140,
         "wires": [
             [
-                "cf9164d970216d4b"
+                "31c72e919558d10c"
             ]
         ]
     },
@@ -1222,7 +1238,7 @@
         "type": "function",
         "z": "4cf08c6380837666",
         "name": "H",
-        "func": "let raw = parseFloat(msg.payload?.hum);\nif (isNaN(raw)) return null;\n\nlet last = context.get('lastH') ?? raw;\nlet value = Math.round(raw);\nlet delta = value - last;\ncontext.set('lastH', value);\n\nlet status, color;\nif (value < 30) { status = \"Too Dry\"; color = 'grey'; }\nelse if (value <= 60) { status = \"Comfortable\"; color = '#1D9E75'; }\nelse if (value <= 70) { status = \"Too Humid\"; color = '#EF9F27'; }\nelse { status = \"Dangerous\"; color = '#D85A30'; }\n\nmsg.payload = { value, delta, status, color };\nreturn msg;\n",
+        "func": "// Room trend: average / min / max of the latest reading of each sensor placed in the room\nconst SENSORS = [5, 7, 9, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21];  // sensors placed in the room (SensorInfoRaw.csv)\nconst FRESH_MIN = 15;   // a sensor silent for longer than this is left out\nconst FIELD = 'hum';\nconst DECIMALS = 1;\n\nconst id = parseInt(String(msg.payload?.device ?? msg.payload?.deviceId ?? '').replace(/\\D/g, ''), 10);\nconst v = parseFloat(msg.payload?.[FIELD]);\nif (!SENSORS.includes(id) || isNaN(v)) return null;\n\nconst latest = context.get('latest') || {};\nconst now = Date.now();\nlatest[id] = { v, t: now };\ncontext.set('latest', latest);\n\nconst vals = SENSORS.map(s => latest[s])\n    .filter(r => r && now - r.t <= FRESH_MIN * 60000)\n    .map(r => r.v);\nconst round = x => Number(x.toFixed(DECIMALS));\nconst avg = vals.reduce((a, b) => a + b, 0) / vals.length;\n\nreturn [[\n    { topic: 'Average', payload: { value: round(avg) } },\n //   { topic: 'Min', payload: { value: round(Math.min(...vals)) } },\n //   { topic: 'Max', payload: { value: round(Math.max(...vals)) } },\n]];\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1233,7 +1249,7 @@
         "y": 200,
         "wires": [
             [
-                "e131b78bac5b1f4a"
+                "e77949f0a198dff4"
             ]
         ]
     },
@@ -1252,9 +1268,7 @@
         "x": 580,
         "y": 320,
         "wires": [
-            [
-                "efb67d26cf643ee9"
-            ]
+            []
         ]
     },
     {
@@ -1343,91 +1357,30 @@
         "x": 570,
         "y": 380,
         "wires": [
-            [
-                "869005131cc82b0d"
-            ]
+            []
         ]
     },
     {
-        "id": "869005131cc82b0d",
-        "type": "ui-text",
+        "id": "af516e5a7b9313d6",
+        "type": "ui-template",
         "z": "4cf08c6380837666",
-        "group": "eb960b051f18c793",
+        "group": "a861422f8c99d2b9",
+        "page": "",
+        "ui": "",
+        "name": "3Droom",
         "order": 1,
         "width": 0,
         "height": 0,
-        "name": "Device",
-        "label": "",
-        "format": "{{msg.payload}}",
-        "layout": "row-left",
-        "style": true,
-        "font": "",
-        "fontSize": "20",
-        "color": "#3b898f",
-        "wrapText": false,
+        "head": "",
+        "format": "<template>\n  <iframe src=\"/room3d.html\"\n          style=\"width:100%; height:80vh; border:0; border-radius:6px;\"\n          title=\"W44C 3D room\"></iframe>\n</template>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
         "className": "",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 750,
-        "y": 380,
-        "wires": []
-    },
-    {
-        "id": "efb67d26cf643ee9",
-        "type": "ui-gauge",
-        "z": "4cf08c6380837666",
-        "name": "",
-        "group": "eb960b051f18c793",
-        "order": 5,
-        "value": "payload.vol",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Battery",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "V",
-        "icon": "battery",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#d65c5c",
-                "text": "Dying",
-                "textType": "str"
-            },
-            {
-                "from": "3.3",
-                "color": "#ffc800",
-                "text": "Low",
-                "textType": "str"
-            },
-            {
-                "from": "3.6",
-                "color": "#adea53",
-                "text": "Mediun",
-                "textType": "str"
-            },
-            {
-                "from": "3.9",
-                "color": "#005800",
-                "text": "Good",
-                "textType": "str"
-            }
-        ],
-        "min": 0,
-        "max": "4.2",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 760,
-        "y": 320,
+        "x": 980,
+        "y": 640,
         "wires": [
             []
         ]
@@ -2175,7 +2128,7 @@
         "y": 40,
         "wires": [
             [
-                "6d2d6928a22e1088"
+                "56474fc817ca9a7a"
             ]
         ]
     },
@@ -2563,11 +2516,11 @@
         "id": "f38dbffffe38d20d",
         "type": "ui-template",
         "z": "2d1984899e221b5d",
-        "group": "09a75e9427e7470a",
+        "group": "8e293de994d04549",
         "page": "",
         "ui": "",
         "name": "CFD3",
-        "order": 16,
+        "order": 7,
         "width": "4",
         "height": 6,
         "head": "",
@@ -2629,11 +2582,11 @@
         "id": "ba6abb2d89c37272",
         "type": "ui-template",
         "z": "2d1984899e221b5d",
-        "group": "09a75e9427e7470a",
+        "group": "8e293de994d04549",
         "page": "",
         "ui": "",
         "name": "CFD4",
-        "order": 17,
+        "order": 8,
         "width": "4",
         "height": 6,
         "head": "",
@@ -2699,8 +2652,8 @@
         "name": "",
         "label": "Image Loop Timer (s)",
         "tooltip": "",
-        "order": 2,
-        "width": 0,
+        "order": 1,
+        "width": 3,
         "height": 0,
         "passthru": true,
         "outs": "end",
@@ -3012,41 +2965,6 @@
         ]
     },
     {
-        "id": "6d2d6928a22e1088",
-        "type": "ui-slider",
-        "z": "2d1984899e221b5d",
-        "group": "8e293de994d04549",
-        "name": "",
-        "label": "SImulateTimer (s)",
-        "tooltip": "",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "passthru": true,
-        "outs": "end",
-        "topic": "topic",
-        "topicType": "msg",
-        "thumbLabel": "true",
-        "showTicks": "always",
-        "min": 0,
-        "max": "200",
-        "step": "15",
-        "className": "",
-        "iconPrepend": "",
-        "iconAppend": "",
-        "color": "",
-        "colorTrack": "",
-        "colorThumb": "",
-        "showTextField": true,
-        "x": 330,
-        "y": 40,
-        "wires": [
-            [
-                "fb1c366f5e81d083"
-            ]
-        ]
-    },
-    {
         "id": "805974c36f14439c",
         "type": "switch",
         "z": "2d1984899e221b5d",
@@ -3100,12 +3018,100 @@
         ]
     },
     {
+        "id": "56474fc817ca9a7a",
+        "type": "ui-dropdown",
+        "z": "2d1984899e221b5d",
+        "group": "2943f3ccc9a9bcfe",
+        "name": "",
+        "label": "Update interval (s)",
+        "tooltip": "",
+        "order": 7,
+        "width": 2,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "chips": true,
+        "clearable": false,
+        "options": [
+            {
+                "label": "",
+                "value": 0,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 5,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 10,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 30,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 46,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 60,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 120,
+                "type": "num"
+            },
+            {
+                "label": "",
+                "value": 180,
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 310,
+        "y": 40,
+        "wires": [
+            [
+                "fb1c366f5e81d083",
+                "c5588fb38072d638"
+            ]
+        ]
+    },
+    {
+        "id": "c5588fb38072d638",
+        "type": "debug",
+        "z": "2d1984899e221b5d",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 140,
+        "wires": []
+    },
+    {
         "id": "93f952d6a0ceacda",
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "09a75e9427e7470a",
-        "order": 6,
+        "group": "2943f3ccc9a9bcfe",
+        "order": 2,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
@@ -3157,11 +3163,11 @@
         "id": "5f1e048eb31ee38b",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "name": "T",
         "label": "",
         "tooltip": "",
-        "order": 11,
+        "order": 12,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3192,11 +3198,11 @@
         "id": "c8cbfd76181ef612",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "name": "Fan",
         "label": "",
         "tooltip": "",
-        "order": 12,
+        "order": 15,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3247,11 +3253,11 @@
         "id": "1c7ff8c96a8c3ac1",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "name": "Ventilation",
         "label": "",
         "tooltip": "",
-        "order": 13,
+        "order": 14,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3304,7 +3310,7 @@
         "z": "b7912ebb6b633d34",
         "name": "",
         "label": "Auto",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "order": 1,
         "width": 1,
         "height": 1,
@@ -3334,11 +3340,11 @@
         "id": "dcb97e9d4bd60399",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "09a75e9427e7470a",
+        "group": "2943f3ccc9a9bcfe",
         "name": "CO2",
         "label": "",
         "tooltip": "",
-        "order": 14,
+        "order": 13,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3515,8 +3521,8 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "09a75e9427e7470a",
-        "order": 7,
+        "group": "2943f3ccc9a9bcfe",
+        "order": 5,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
@@ -3569,8 +3575,8 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "09a75e9427e7470a",
-        "order": 8,
+        "group": "2943f3ccc9a9bcfe",
+        "order": 4,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
@@ -3617,8 +3623,8 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "09a75e9427e7470a",
-        "order": 9,
+        "group": "2943f3ccc9a9bcfe",
+        "order": 3,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
@@ -3708,8 +3714,8 @@
         "z": "b7912ebb6b633d34",
         "name": "",
         "label": "AI Mode",
-        "group": "09a75e9427e7470a",
-        "order": 2,
+        "group": "2943f3ccc9a9bcfe",
+        "order": 9,
         "width": 1,
         "height": "1",
         "passthru": true,
@@ -4524,6 +4530,348 @@
         ]
     },
     {
+        "id": "5273b114feb6728c",
+        "type": "comment",
+        "z": "de61aabddd1097aa",
+        "name": "GET /sensors -> SensorInfo.csv as JSON for static/room3d.html",
+        "info": "",
+        "x": 290,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "db72e4ed454bba0b",
+        "type": "http in",
+        "z": "de61aabddd1097aa",
+        "name": "GET /sensors",
+        "url": "/sensors",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "b3049531b1d92f77"
+            ]
+        ]
+    },
+    {
+        "id": "b3049531b1d92f77",
+        "type": "change",
+        "z": "de61aabddd1097aa",
+        "name": "SensorInfo.csv path",
+        "rules": [
+            {
+                "t": "set",
+                "p": "filename",
+                "pt": "msg",
+                "to": "$globalContext(\"basePath\") & \"data/SensorInfo.csv\"",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 120,
+        "wires": [
+            [
+                "3a62964d4901f1cc"
+            ]
+        ]
+    },
+    {
+        "id": "3a62964d4901f1cc",
+        "type": "file in",
+        "z": "de61aabddd1097aa",
+        "name": "read SensorInfo.csv",
+        "filename": "filename",
+        "filenameType": "msg",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 540,
+        "y": 120,
+        "wires": [
+            [
+                "1e7831ac2361c3a2"
+            ]
+        ]
+    },
+    {
+        "id": "1e7831ac2361c3a2",
+        "type": "csv",
+        "z": "de61aabddd1097aa",
+        "name": "",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 710,
+        "y": 120,
+        "wires": [
+            [
+                "be20df9bb0f60dee"
+            ]
+        ]
+    },
+    {
+        "id": "be20df9bb0f60dee",
+        "type": "function",
+        "z": "de61aabddd1097aa",
+        "name": "build JSON",
+        "func": "msg.payload = {\n    aiMode: global.get('AIMode') === true,\n    sensors: msg.payload\n};\nmsg.headers = { 'Cache-Control': 'no-store' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 120,
+        "wires": [
+            [
+                "b038976b816e144c"
+            ]
+        ]
+    },
+    {
+        "id": "b038976b816e144c",
+        "type": "http response",
+        "z": "de61aabddd1097aa",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1050,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "1b280dd6302f20ba",
+        "type": "catch",
+        "z": "de61aabddd1097aa",
+        "name": "file read failed",
+        "scope": [
+            "3a62964d4901f1cc",
+            "1e7831ac2361c3a2",
+            "be20df9bb0f60dee"
+        ],
+        "uncaught": false,
+        "x": 540,
+        "y": 200,
+        "wires": [
+            [
+                "eb2219064b30f7f0"
+            ]
+        ]
+    },
+    {
+        "id": "eb2219064b30f7f0",
+        "type": "change",
+        "z": "de61aabddd1097aa",
+        "name": "error 500",
+        "rules": [
+            {
+                "t": "set",
+                "p": "statusCode",
+                "pt": "msg",
+                "to": "500",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"error\": error.message}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 870,
+        "y": 200,
+        "wires": [
+            [
+                "b038976b816e144c"
+            ]
+        ]
+    },
+    {
+        "id": "f5ef5bc186bba43c",
+        "type": "ui-button",
+        "z": "dd02aa3f73b66140",
+        "group": "997d7a1b607479ee",
+        "name": "",
+        "label": "Simulate",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 220,
+        "y": 120,
+        "wires": [
+            [
+                "553f342fd5fa8bf1",
+                "5f656a2fcceb68d4"
+            ]
+        ]
+    },
+    {
+        "id": "f9b6a762f4224ff9",
+        "type": "exec",
+        "z": "dd02aa3f73b66140",
+        "command": "",
+        "addpay": "payload",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "",
+        "x": 530,
+        "y": 120,
+        "wires": [
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "553f342fd5fa8bf1",
+        "type": "function",
+        "z": "dd02aa3f73b66140",
+        "name": "cmd",
+        "func": "const basePath = global.get('basePath');   // C:/Users/Admin/.node-red/W44C/\n\nmsg.payload = `\"C:\\\\Python315\\\\python.exe\" \"${basePath}compare_sensor_model.py\" --timeseries`;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 120,
+        "wires": [
+            [
+                "f9b6a762f4224ff9"
+            ]
+        ]
+    },
+    {
+        "id": "f2bd0f1b7e4ae1fd",
+        "type": "function",
+        "z": "dd02aa3f73b66140",
+        "name": "cmd",
+        "func": "const basePath = global.get('basePath');                 // C:/Users/Admin/.node-red/W44C/\nconst folder = (basePath + 'data/sensorPrediction').replace(/\\//g, '\\\\');   // Explorer needs backslashes\n\nmsg.payload = `explorer \"${folder}\"`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 220,
+        "wires": [
+            [
+                "f9b6a762f4224ff9"
+            ]
+        ]
+    },
+    {
+        "id": "253fe7a6a16b2a79",
+        "type": "ui-button",
+        "z": "dd02aa3f73b66140",
+        "group": "997d7a1b607479ee",
+        "name": "",
+        "label": "View Results",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 230,
+        "y": 220,
+        "wires": [
+            [
+                "f2bd0f1b7e4ae1fd"
+            ]
+        ]
+    },
+    {
+        "id": "5f656a2fcceb68d4",
+        "type": "function",
+        "z": "dd02aa3f73b66140",
+        "name": "cmd",
+        "func": "const basePath = global.get('basePath');   // C:/Users/Admin/.node-red/W44C/\n\nmsg.payload = `\"C:\\\\Python315\\\\python.exe\" \"${basePath}compare_sensor_model.py\" --plot`;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 60,
+        "wires": [
+            [
+                "f9b6a762f4224ff9"
+            ]
+        ]
+    },
+    {
         "id": "94f484cb521d58c0",
         "type": "function",
         "z": "772c15a29ac21719",
@@ -4750,7 +5098,7 @@
         "name": "",
         "label": "",
         "tooltip": "",
-        "order": 6,
+        "order": 7,
         "width": 1,
         "height": "1",
         "passthru": false,
@@ -4785,7 +5133,7 @@
         "page": "",
         "ui": "",
         "name": "set T",
-        "order": 7,
+        "order": 8,
         "width": "1",
         "height": "3",
         "head": "",
@@ -4809,7 +5157,7 @@
         "page": "",
         "ui": "",
         "name": "Ventilate",
-        "order": 17,
+        "order": 18,
         "width": "1",
         "height": 4,
         "head": "",
@@ -4833,7 +5181,7 @@
         "page": "",
         "ui": "",
         "name": "Mode",
-        "order": 3,
+        "order": 4,
         "width": 1,
         "height": 3,
         "head": "",
@@ -4915,7 +5263,7 @@
         "page": "",
         "ui": "",
         "name": "Vent2",
-        "order": 16,
+        "order": 17,
         "width": 1,
         "height": "3",
         "head": "",
@@ -4939,7 +5287,7 @@
         "page": "",
         "ui": "",
         "name": "setpointT",
-        "order": 11,
+        "order": 12,
         "width": "1",
         "height": "1",
         "head": "",
@@ -4963,7 +5311,7 @@
         "page": "",
         "ui": "",
         "name": "setpointF",
-        "order": 14,
+        "order": 15,
         "width": "1",
         "height": "1",
         "head": "",
@@ -4987,7 +5335,7 @@
         "page": "",
         "ui": "",
         "name": "setpointV",
-        "order": 13,
+        "order": 14,
         "width": "1",
         "height": "1",
         "head": "",
@@ -5011,7 +5359,7 @@
         "page": "",
         "ui": "",
         "name": "setpointO2",
-        "order": 12,
+        "order": 13,
         "width": "1",
         "height": "1",
         "head": "",
@@ -5035,7 +5383,7 @@
         "name": "",
         "label": "",
         "tooltip": "",
-        "order": 8,
+        "order": 9,
         "width": 1,
         "height": "1",
         "passthru": false,
@@ -5070,7 +5418,7 @@
         "name": "",
         "label": "",
         "tooltip": "",
-        "order": 9,
+        "order": 10,
         "width": 1,
         "height": "1",
         "passthru": false,
@@ -5105,7 +5453,7 @@
         "name": "",
         "label": "",
         "tooltip": "",
-        "order": 15,
+        "order": 16,
         "width": 1,
         "height": "1",
         "passthru": false,
@@ -5140,7 +5488,7 @@
         "name": "",
         "label": "Prediction Horizon",
         "tooltip": "",
-        "order": 10,
+        "order": 11,
         "width": 4,
         "height": "1",
         "passthru": true,
@@ -5243,7 +5591,7 @@
         "group": "8d6957f19cd67a9d",
         "name": "",
         "label": "Frequency",
-        "order": 4,
+        "order": 5,
         "width": 0,
         "height": 0,
         "maxrows": 0,
@@ -5264,162 +5612,178 @@
         ]
     },
     {
-        "id": "f5ef5bc186bba43c",
-        "type": "ui-button",
-        "z": "dd02aa3f73b66140",
-        "group": "997d7a1b607479ee",
-        "name": "",
-        "label": "Simulate",
+        "id": "cf9164d970216d4b",
+        "type": "ui-template",
+        "z": "772c15a29ac21719",
+        "group": "eb960b051f18c793",
+        "page": "",
+        "ui": "",
+        "name": "T",
         "order": 1,
-        "width": 0,
-        "height": 0,
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
+        "width": "2",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      🌡 Temperature\n    </p>\n    <p style=\"font-size: 2.5rem; font-weight: bold; margin: 0 0 8px 0;\">\n      {{ msg.payload.value }} <span style=\"font-size: 1rem; font-weight: normal;\">°C</span>\n    </p>\n\n    <div style=\"background: #e0e0e0; border-radius: 4px; height: 8px; margin-bottom: 4px;\">\n      <div :style=\"{\n        width: ((msg.payload.value - 15) / 20 * 100) + '%',\n        background: msg.payload.color,\n        height: '100%',\n        borderRadius: '4px',\n        transition: 'all 0.5s ease'\n      }\"></div>\n    </div>\n\n    <div style=\"display: flex; justify-content: space-between; font-size: 0.7rem; color: grey; margin-bottom: 6px;\">\n      <span>15°C</span><span>35°C</span>\n    </div>\n    <span :style=\"{\n        background: msg.payload.color + '22',\n        color: msg.payload.color,\n        fontSize: '0.8rem',\n        padding: '2px 10px',\n        borderRadius: '6px'\n      }\">\n        {{ msg.payload.status }}\n      </span>\n\n  </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
         "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 220,
-        "y": 120,
+        "x": 970,
+        "y": 360,
         "wires": [
-            [
-                "553f342fd5fa8bf1",
-                "5f656a2fcceb68d4"
-            ]
-        ]
-    },
-    {
-        "id": "f9b6a762f4224ff9",
-        "type": "exec",
-        "z": "dd02aa3f73b66140",
-        "command": "",
-        "addpay": "payload",
-        "append": "",
-        "useSpawn": "false",
-        "timer": "",
-        "winHide": false,
-        "oldrc": false,
-        "name": "",
-        "x": 530,
-        "y": 120,
-        "wires": [
-            [],
-            [],
             []
         ]
     },
     {
-        "id": "553f342fd5fa8bf1",
-        "type": "function",
-        "z": "dd02aa3f73b66140",
-        "name": "cmd",
-        "func": "const basePath = global.get('basePath');   // C:/Users/Admin/.node-red/W44C/\n\nmsg.payload = `\"C:\\\\Python315\\\\python.exe\" \"${basePath}compare_sensor_model.py\" --timeseries`;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 370,
-        "y": 120,
+        "id": "e131b78bac5b1f4a",
+        "type": "ui-template",
+        "z": "772c15a29ac21719",
+        "group": "eb960b051f18c793",
+        "page": "",
+        "ui": "",
+        "name": "H",
+        "order": 3,
+        "width": "2",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      💧 Humidity\n    </p>\n    <p style=\"font-size: 2.5rem; font-weight: bold; margin: 0 0 8px 0;\">\n      {{ msg.payload.value }} <span style=\"font-size: 1rem; font-weight: normal;\">%</span>\n    </p>\n    \n  <div style=\"background: #e0e0e0; border-radius: 4px; height: 8px; margin-bottom: 4px;\">\n    <div :style=\"{\n      width: (msg.payload.value / 100 * 100) + '%',\n      background: msg.payload.color,\n      height: '100%',\n      borderRadius: '4px',\n      transition: 'all 0.5s ease'\n    }\"></div>\n  </div>\n\n    <div style=\"display: flex; justify-content: space-between; font-size: 0.7rem; color: grey; margin-bottom: 6px;\">\n      <span>15°C</span><span>35°C</span>\n    </div>\n    <span :style=\"{\n        background: msg.payload.color + '22',\n        color: msg.payload.color,\n        fontSize: '0.8rem',\n        padding: '2px 10px',\n        borderRadius: '6px'\n      }\">\n        {{ msg.payload.status }}\n      </span>\n\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 970,
+        "y": 420,
         "wires": [
-            [
-                "f9b6a762f4224ff9"
-            ]
+            []
         ]
     },
     {
-        "id": "f2bd0f1b7e4ae1fd",
-        "type": "function",
-        "z": "dd02aa3f73b66140",
-        "name": "cmd",
-        "func": "const basePath = global.get('basePath');                 // C:/Users/Admin/.node-red/W44C/\nconst folder = (basePath + 'data/sensorPrediction').replace(/\\//g, '\\\\');   // Explorer needs backslashes\n\nmsg.payload = `explorer \"${folder}\"`;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
+        "id": "fdebce26538a2b9b",
+        "type": "ui-template",
+        "z": "772c15a29ac21719",
+        "group": "eb960b051f18c793",
+        "page": "",
+        "ui": "",
+        "name": "C",
+        "order": 4,
+        "width": "2",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n  <div style=\"padding: 0.75rem; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden;\">\n    <p style=\"font-size: 0.75rem; color: grey; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.05em;\">\n      ☁ CO₂\n    </p>\n    <p style=\"font-size: 2.5rem; font-weight: bold; margin: 0 0 8px 0;\">\n      {{ msg.payload.value }} <span style=\"font-size: 1rem; font-weight: normal;\">ppm</span>\n    </p>\n\n    <div style=\"background: #e0e0e0; border-radius: 4px; height: 8px; margin-bottom: 4px;\">\n      <div :style=\"{\n        width: Math.max(0, Math.min(100, (msg.payload.value - 300) / 1300 * 100)) + '%',\n        background: msg.payload.color,\n        height: '100%',\n        borderRadius: '4px',\n        transition: 'all 0.5s ease'\n      }\"></div>\n    </div>\n\n    <div style=\"display: flex; justify-content: space-between; font-size: 0.7rem; color: grey; margin-bottom: 6px;\">\n      <span>300</span><span>1600 ppm</span>\n    </div>\n\n    <span :style=\"{\n        background: msg.payload.color + '22',\n        color: msg.payload.color,\n        fontSize: '0.8rem',\n        padding: '2px 10px',\n        borderRadius: '6px'\n      }\">\n        {{ msg.payload.status }}\n      </span>\n  </div>\n</template>\n",
         "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 370,
-        "y": 220,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 970,
+        "y": 480,
         "wires": [
-            [
-                "f9b6a762f4224ff9"
-            ]
+            []
         ]
     },
     {
-        "id": "253fe7a6a16b2a79",
-        "type": "ui-button",
-        "z": "dd02aa3f73b66140",
-        "group": "997d7a1b607479ee",
+        "id": "efb67d26cf643ee9",
+        "type": "ui-gauge",
+        "z": "772c15a29ac21719",
         "name": "",
-        "label": "View Results",
+        "group": "eb960b051f18c793",
+        "order": 5,
+        "value": "payload.vol",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Battery",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "V",
+        "icon": "battery",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#d65c5c",
+                "text": "Dying",
+                "textType": "str"
+            },
+            {
+                "from": "3.3",
+                "color": "#ffc800",
+                "text": "Low",
+                "textType": "str"
+            },
+            {
+                "from": "3.6",
+                "color": "#adea53",
+                "text": "Mediun",
+                "textType": "str"
+            },
+            {
+                "from": "3.9",
+                "color": "#005800",
+                "text": "Good",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "4.2",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 980,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "869005131cc82b0d",
+        "type": "ui-text",
+        "z": "772c15a29ac21719",
+        "group": "eb960b051f18c793",
         "order": 2,
         "width": 0,
         "height": 0,
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
+        "name": "Device",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": true,
+        "font": "",
+        "fontSize": "20",
+        "color": "#3b898f",
+        "wrapText": false,
         "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 230,
-        "y": 220,
-        "wires": [
-            [
-                "f2bd0f1b7e4ae1fd"
-            ]
-        ]
+        "value": "payload",
+        "valueType": "msg",
+        "x": 970,
+        "y": 260,
+        "wires": []
     },
     {
-        "id": "5f656a2fcceb68d4",
-        "type": "function",
-        "z": "dd02aa3f73b66140",
-        "name": "cmd",
-        "func": "const basePath = global.get('basePath');   // C:/Users/Admin/.node-red/W44C/\n\nmsg.payload = `\"C:\\\\Python315\\\\python.exe\" \"${basePath}compare_sensor_model.py\" --plot`;\nreturn msg;\n",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 370,
-        "y": 60,
+        "id": "7c06862e7be69b76",
+        "type": "ui-markdown",
+        "z": "772c15a29ac21719",
+        "group": "8d6957f19cd67a9d",
+        "name": "Setpoints",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "content": "<div style=\"margin-top: -0px;\">\n\n### Setpoints\n\n</div>",
+        "className": "",
+        "x": 400,
+        "y": 20,
         "wires": [
-            [
-                "f9b6a762f4224ff9"
-            ]
+            []
         ]
     }
 ]

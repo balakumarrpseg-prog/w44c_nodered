@@ -39,6 +39,7 @@ import sys
 import pandas as pd
 
 import predict_sensor_model as predict_model  # same folder; also sets cwd to the W44C folder
+from updateSensorInfo import load_latest_readings
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
@@ -50,7 +51,7 @@ DEFAULT_OUT = os.path.join(SCRIPT_DIR, 'data', 'SensorInfoAI.csv')
 DEFAULT_MODEL = os.path.join(SCRIPT_DIR, 'data', 'models', 'sensor', 'model.joblib')
 DEFAULT_AILOG = os.path.join(SCRIPT_DIR, 'ai_logs', 'ai_predictions.csv')
 
-VALUE_COLUMNS = ['T', 'H', 'Co2', 'timestamp']
+VALUE_COLUMNS = ['T', 'H', 'Co2', 'timestamp', 'bat']
 FIXED_COLUMNS = ['Sensor', 'x-coordinate', 'y-coordinate', 'key']
 MAX_AGE_MIN = 0  # 0 = don't check how old the key readings are (to be added later)
 
@@ -126,6 +127,11 @@ def main():
         out.at[idx, 'Co2'] = vals['Co2']
         out.at[idx, 'timestamp'] = res['time']
         bucket.append(s)
+
+    # battery is never predicted: latest raw reading of every sensor, key or not
+    latest = load_latest_readings(args.log)
+    out['bat'] = out['Sensor'].map(latest['bat']).fillna(out['bat'])
+    out['bat'] = pd.to_numeric(out['bat'], errors='coerce').round().astype('Int64')  # mV
 
     out['T'] = pd.to_numeric(out['T'], errors='coerce').round(2)
     out['H'] = pd.to_numeric(out['H'], errors='coerce').round(2)

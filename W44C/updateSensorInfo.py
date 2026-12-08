@@ -38,7 +38,7 @@ DEFAULT_SENSORS = os.path.join(SCRIPT_DIR, 'data', 'SensorInfoRaw.csv')
 DEFAULT_ACTIVE = os.path.join(SCRIPT_DIR, 'data', 'SensorInfo.csv')
 TS_FORMAT = '%Y-%m-%d %H:%M:%S'  # e.g. 2026-11-03 17:17:39
 
-NEW_COLUMNS = ['T', 'H', 'Co2', 'timestamp']
+NEW_COLUMNS = ['T', 'H', 'Co2', 'timestamp', 'bat']
 
 
 def load_latest_readings(log_path):
@@ -54,7 +54,9 @@ def load_latest_readings(log_path):
     log['Sensor'] = pd.to_numeric(
         log['device'].astype(str).str.extract(r'(\d+)\s*$', expand=False), errors='coerce')
     log['ts_parsed'] = pd.to_datetime(log['timestamp'], format=TS_FORMAT, errors='coerce')
-    for col in ('co2', 'temp', 'hum'):
+    if 'bat' not in log.columns:
+        log['bat'] = pd.NA
+    for col in ('co2', 'temp', 'hum', 'bat'):
         log[col] = pd.to_numeric(log[col], errors='coerce')
 
     bad = log['Sensor'].isna() | log['ts_parsed'].isna()
@@ -105,6 +107,7 @@ def main():
             info.at[idx, 'H'] = r['hum']
             info.at[idx, 'Co2'] = r['co2']
             info.at[idx, 'timestamp'] = r['timestamp']
+            info.at[idx, 'bat'] = r['bat']
             updated.append(s)
         else:
             no_data.append(s)
@@ -113,6 +116,7 @@ def main():
 
     # CO2 is a whole number (keeps blanks for sensors without data)
     info['Co2'] = pd.to_numeric(info['Co2'], errors='coerce').round().astype('Int64')
+    info['bat'] = pd.to_numeric(info['bat'], errors='coerce').round().astype('Int64')  # mV
 
     # Fixed column order, any extra columns kept at the end
     base = ['Sensor', 'x-coordinate', 'y-coordinate'] + (['key'] if 'key' in info.columns else []) + NEW_COLUMNS
