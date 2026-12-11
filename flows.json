@@ -77,7 +77,7 @@
         "showPathInSidebar": false,
         "headerContent": "page",
         "navigationStyle": "icon",
-        "titleBarStyle": "hidden",
+        "titleBarStyle": "default",
         "showReconnectNotification": true,
         "notificationDisplayTime": 1,
         "showDisconnectNotification": true,
@@ -265,7 +265,7 @@
             }
         ],
         "tabs": [],
-        "order": 3,
+        "order": 2,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -332,7 +332,7 @@
             }
         ],
         "tabs": [],
-        "order": 2,
+        "order": 4,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -383,7 +383,7 @@
             }
         ],
         "tabs": [],
-        "order": 4,
+        "order": 3,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -458,7 +458,7 @@
         "group": "93b76f5da6e2bbfa",
         "name": "spacer",
         "tooltip": "",
-        "order": 2,
+        "order": 3,
         "width": 8,
         "height": 1,
         "className": ""
@@ -521,7 +521,7 @@
         "type": "ui-group",
         "name": "MAIN",
         "page": "e6aca057ee920b65",
-        "width": "10",
+        "width": "9",
         "height": 1,
         "order": 3,
         "showTitle": false,
@@ -537,7 +537,7 @@
         "type": "ui-spacer",
         "group": "8e293de994d04549",
         "name": "spacer",
-        "order": 4,
+        "order": 5,
         "width": 9,
         "height": 1,
         "className": ""
@@ -559,32 +559,12 @@
         "tab": ""
     },
     {
-        "id": "2542c469028cfc59",
-        "type": "ui-spacer",
-        "group": "2943f3ccc9a9bcfe",
-        "name": "spacer",
-        "order": 10,
-        "width": 7,
-        "height": 1,
-        "className": ""
-    },
-    {
         "id": "2543552df0610d46",
         "type": "ui-spacer",
         "group": "2943f3ccc9a9bcfe",
         "name": "spacer",
-        "order": 6,
-        "width": 3,
-        "height": 1,
-        "className": ""
-    },
-    {
-        "id": "254366fd235f39db",
-        "type": "ui-spacer",
-        "group": "2943f3ccc9a9bcfe",
-        "name": "spacer",
-        "order": 11,
-        "width": 1,
+        "order": 3,
+        "width": 6,
         "height": 1,
         "className": ""
     },
@@ -603,7 +583,7 @@
         "type": "ui-spacer",
         "group": "8e293de994d04549",
         "name": "spacer",
-        "order": 5,
+        "order": 6,
         "width": 9,
         "height": 1,
         "className": ""
@@ -613,18 +593,8 @@
         "type": "ui-spacer",
         "group": "8e293de994d04549",
         "name": "spacer",
-        "order": 6,
+        "order": 7,
         "width": 9,
-        "height": 1,
-        "className": ""
-    },
-    {
-        "id": "2545b3c9ac567e1f",
-        "type": "ui-spacer",
-        "group": "2943f3ccc9a9bcfe",
-        "name": "spacer",
-        "order": 16,
-        "width": 2,
         "height": 1,
         "className": ""
     },
@@ -636,9 +606,9 @@
         "width": "1",
         "height": 1,
         "order": 2,
-        "showTitle": true,
+        "showTitle": false,
         "className": "",
-        "visible": false,
+        "visible": "true",
         "disabled": "false",
         "groupType": "default",
         "keepLoaded": false,
@@ -658,7 +628,7 @@
                 "vt": "str"
             }
         ],
-        "repeat": "3",
+        "repeat": "100",
         "crontab": "",
         "once": true,
         "onceDelay": 0.1,
@@ -669,7 +639,8 @@
         "y": 500,
         "wires": [
             [
-                "f408de8c66d99f95"
+                "f408de8c66d99f95",
+                "657151ec2805d75a"
             ]
         ]
     },
@@ -962,11 +933,11 @@
         "id": "e5abd0cf75ad5d76",
         "type": "ui-template",
         "z": "4cf08c6380837666",
-        "group": "2943f3ccc9a9bcfe",
+        "group": "8e293de994d04549",
         "page": "",
         "ui": "",
         "name": "alert",
-        "order": 17,
+        "order": 4,
         "width": 5,
         "height": 1,
         "head": "",
@@ -1105,7 +1076,7 @@
         "name": "",
         "label": " Prediction Horizon (min) :",
         "tooltip": "",
-        "order": 8,
+        "order": 5,
         "width": 2,
         "height": "1",
         "passthru": false,
@@ -1379,8 +1350,32 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 980,
-        "y": 640,
+        "x": 260,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "657151ec2805d75a",
+        "type": "ui-notification",
+        "z": "4cf08c6380837666",
+        "ui": "f16a3fc6ccd3fac2",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "10",
+        "showCountdown": false,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 770,
+        "y": 600,
         "wires": [
             []
         ]
@@ -1435,7 +1430,7 @@
         "maxrows": "20",
         "passthru": false,
         "autocols": true,
-        "showSearch": false,
+        "showSearch": true,
         "deselect": true,
         "selectionType": "none",
         "columns": [],
@@ -2520,7 +2515,7 @@
         "page": "",
         "ui": "",
         "name": "CFD3",
-        "order": 7,
+        "order": 8,
         "width": "4",
         "height": 6,
         "head": "",
@@ -2586,7 +2581,7 @@
         "page": "",
         "ui": "",
         "name": "CFD4",
-        "order": 8,
+        "order": 9,
         "width": "4",
         "height": 6,
         "head": "",
@@ -3025,7 +3020,7 @@
         "name": "",
         "label": "Update interval (s)",
         "tooltip": "",
-        "order": 7,
+        "order": 4,
         "width": 2,
         "height": 0,
         "passthru": true,
@@ -3110,18 +3105,18 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "2943f3ccc9a9bcfe",
-        "order": 2,
+        "group": "338e95ce251d2d89",
+        "order": 1,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
         "height": "2",
         "gtype": "gauge-34",
         "gstyle": "needle",
-        "title": "🌡(oC)",
+        "title": "🌡( °C)",
         "alwaysShowTitle": false,
         "floatingTitlePosition": "top-left",
-        "units": "🌡(oC)",
+        "units": "🌡( °C)",
         "icon": "",
         "prefix": "",
         "suffix": "",
@@ -3153,7 +3148,7 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 470,
+        "x": 790,
         "y": 60,
         "wires": [
             []
@@ -3163,11 +3158,11 @@
         "id": "5f1e048eb31ee38b",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "2943f3ccc9a9bcfe",
+        "group": "338e95ce251d2d89",
         "name": "T",
         "label": "",
         "tooltip": "",
-        "order": 12,
+        "order": 2,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3186,7 +3181,7 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 310,
+        "x": 630,
         "y": 60,
         "wires": [
             [
@@ -3198,11 +3193,11 @@
         "id": "c8cbfd76181ef612",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "2943f3ccc9a9bcfe",
+        "group": "338e95ce251d2d89",
         "name": "Fan",
         "label": "",
         "tooltip": "",
-        "order": 15,
+        "order": 8,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3221,7 +3216,7 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 310,
+        "x": 630,
         "y": 120,
         "wires": [
             [
@@ -3241,7 +3236,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 460,
+        "x": 780,
         "y": 120,
         "wires": [
             [
@@ -3253,11 +3248,11 @@
         "id": "1c7ff8c96a8c3ac1",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "2943f3ccc9a9bcfe",
+        "group": "338e95ce251d2d89",
         "name": "Ventilation",
         "label": "",
         "tooltip": "",
-        "order": 14,
+        "order": 6,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3276,7 +3271,7 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 330,
+        "x": 650,
         "y": 180,
         "wires": [
             [
@@ -3296,7 +3291,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 480,
+        "x": 800,
         "y": 180,
         "wires": [
             [
@@ -3311,7 +3306,7 @@
         "name": "",
         "label": "Auto",
         "group": "2943f3ccc9a9bcfe",
-        "order": 1,
+        "order": 2,
         "width": 1,
         "height": 1,
         "passthru": false,
@@ -3330,21 +3325,23 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 310,
+        "x": 290,
         "y": 300,
         "wires": [
-            []
+            [
+                "e7516241e22ec47e"
+            ]
         ]
     },
     {
         "id": "dcb97e9d4bd60399",
         "type": "ui-slider",
         "z": "b7912ebb6b633d34",
-        "group": "2943f3ccc9a9bcfe",
+        "group": "338e95ce251d2d89",
         "name": "CO2",
         "label": "",
         "tooltip": "",
-        "order": 13,
+        "order": 4,
         "width": "1",
         "height": "1",
         "passthru": true,
@@ -3363,7 +3360,7 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 310,
+        "x": 630,
         "y": 240,
         "wires": [
             [
@@ -3388,7 +3385,7 @@
         "repeat": "",
         "crontab": "",
         "once": true,
-        "onceDelay": 0.1,
+        "onceDelay": "5",
         "topic": "",
         "payload": "true",
         "payloadType": "bool",
@@ -3521,8 +3518,8 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "2943f3ccc9a9bcfe",
-        "order": 5,
+        "group": "338e95ce251d2d89",
+        "order": 7,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
@@ -3564,7 +3561,7 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 610,
+        "x": 930,
         "y": 120,
         "wires": [
             []
@@ -3575,8 +3572,8 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "2943f3ccc9a9bcfe",
-        "order": 4,
+        "group": "338e95ce251d2d89",
+        "order": 5,
         "value": "payload",
         "valueType": "msg",
         "width": 1,
@@ -3612,7 +3609,7 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 620,
+        "x": 940,
         "y": 180,
         "wires": [
             []
@@ -3623,7 +3620,7 @@
         "type": "ui-gauge",
         "z": "b7912ebb6b633d34",
         "name": "",
-        "group": "2943f3ccc9a9bcfe",
+        "group": "338e95ce251d2d89",
         "order": 3,
         "value": "payload",
         "valueType": "msg",
@@ -3660,7 +3657,7 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 470,
+        "x": 790,
         "y": 240,
         "wires": [
             [
@@ -3680,7 +3677,7 @@
         "winHide": false,
         "oldrc": false,
         "name": "TpLink Switch",
-        "x": 860,
+        "x": 1180,
         "y": 240,
         "wires": [
             [],
@@ -3700,7 +3697,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 620,
+        "x": 940,
         "y": 240,
         "wires": [
             [
@@ -3715,7 +3712,7 @@
         "name": "",
         "label": "AI Mode",
         "group": "2943f3ccc9a9bcfe",
-        "order": 9,
+        "order": 1,
         "width": 1,
         "height": "1",
         "passthru": true,
@@ -3797,6 +3794,41 @@
         ]
     },
     {
+        "id": "e7516241e22ec47e",
+        "type": "change",
+        "z": "b7912ebb6b633d34",
+        "name": "enabled?",
+        "rules": [
+            {
+                "t": "set",
+                "p": "enabled",
+                "pt": "msg",
+                "to": "$not(payload)",
+                "tot": "jsonata"
+            },
+            {
+                "t": "delete",
+                "p": "payload",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 440,
+        "y": 300,
+        "wires": [
+            [
+                "5f1e048eb31ee38b",
+                "c8cbfd76181ef612",
+                "1c7ff8c96a8c3ac1",
+                "dcb97e9d4bd60399"
+            ]
+        ]
+    },
+    {
         "id": "46adc331fa737b98",
         "type": "link in",
         "z": "a39ad06cf1817835",
@@ -3822,12 +3854,12 @@
         "rules": [
             {
                 "t": "eq",
-                "v": "NWS3",
+                "v": "NWS21",
                 "vt": "str"
             },
             {
                 "t": "eq",
-                "v": "NWS1",
+                "v": "NWS16",
                 "vt": "str"
             }
         ],
@@ -3849,7 +3881,7 @@
         "id": "31e5e5d5a4bf1895",
         "type": "change",
         "z": "a39ad06cf1817835",
-        "name": "",
+        "name": "set co2in",
         "rules": [
             {
                 "t": "set",
@@ -3871,7 +3903,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 460,
+        "x": 440,
         "y": 120,
         "wires": [
             []
@@ -3881,7 +3913,7 @@
         "id": "3b8a5885e32e6e6a",
         "type": "change",
         "z": "a39ad06cf1817835",
-        "name": "",
+        "name": "set co2out",
         "rules": [
             {
                 "t": "set",
@@ -3903,7 +3935,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 460,
+        "x": 450,
         "y": 160,
         "wires": [
             []
@@ -4101,7 +4133,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1110,
+        "x": 1130,
         "y": 180,
         "wires": [
             []
@@ -4317,7 +4349,7 @@
         "type": "function",
         "z": "a39ad06cf1817835",
         "name": "fx - flow default",
-        "func": "// Defaults for flow variables that don't exist yet\nconst defaults = {\n    co2in: 0,\n    co2out: 0,\n    time_co2in: 0,\n    time_co2out: 0,\n    threshold: 10\n};\n\nfor (const [key, value] of Object.entries(defaults)) {\n    if (flow.get(key) === undefined) {\n        flow.set(key, value);\n    }\n}\n\n// Default for the global status variable\nif (global.get('TP1switch') === undefined) {\n    global.set('TP1switch', 'x');\n}\n\n// Collect current values for the display template\nmsg.payload = {\n    co2in: flow.get('co2in'),\n    co2out: flow.get('co2out'),\n    time_co2in: flow.get('time_co2in'),\n    time_co2out: flow.get('time_co2out'),\n    threshold: flow.get('threshold'),\n    tp1status: global.get('TP1switch')\n};\n\nreturn msg;\n",
+        "func": "// Defaults for flow variables that don't exist yet\nconst defaults = {\n    co2in: 0,\n    co2out: 0,\n    time_co2in: 0,\n    time_co2out: 0,\n    threshold: 10\n};\n\nfor (const [key, value] of Object.entries(defaults)) {\n    if (flow.get(key) === undefined) {\n        flow.set(key, value);\n    }\n}\n\n// Default for the global status variable\nif (global.get('TP1switch') === undefined) {\n    global.set('TP1switch', 'x');\n}\n\n// Collect current values for the display template\nmsg.payload = {\n    co2in: flow.get('co2in'),\n    co2out: flow.get('co2out'),\n    time_co2in: flow.get('time_co2in'),\n    time_co2out: flow.get('time_co2out'),\n    threshold: flow.get('threshold'),\n    status: (flow.get('co2out') - flow.get('co2in')) > flow.get('threshold') ? \"on\" : \"off\",\n    tp1status: global.get('TP1switch')\n};\n\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -4420,8 +4452,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 930,
-        "y": 280,
+        "x": 920,
+        "y": 300,
         "wires": [
             []
         ]
@@ -4430,15 +4462,15 @@
         "id": "b3e7ce7188f612f2",
         "type": "ui-template",
         "z": "a39ad06cf1817835",
-        "group": "93b76f5da6e2bbfa",
+        "group": "c5b05a9788527522",
         "page": "",
         "ui": "",
         "name": "",
         "order": 3,
-        "width": "3",
+        "width": "5",
         "height": "4",
         "head": "",
-        "format": "<template>\n  <table style=\"width:100%; border-collapse:collapse;\">\n    <tr><td><b>CO2 In (NWS3)</b></td><td>{{ msg?.payload?.co2in }}</td></tr>\n    <tr><td><b>CO2 Out (NWS1)</b></td><td>{{ msg?.payload?.co2out }}</td></tr>\n    <tr><td><b>Time CO2 In (NWS3)</b></td><td>{{ fmt(msg?.payload?.time_co2in) }}</td></tr>\n    <tr><td><b>Time CO2 Out (NWS1)</b></td><td>{{ fmt(msg?.payload?.time_co2out) }}</td></tr>\n    <tr><td><b>Threshold</b></td><td>{{ msg?.payload?.threshold }}</td></tr>\n    <tr><td><b>TP1 Status</b></td><td>{{ msg?.payload?.tp1status }}</td></tr>\n  </table>\n</template>\n\n<script>\nexport default {\n  methods: {\n    fmt(t) {\n      return t ? new Date(t).toLocaleString() : '-'\n    }\n  }\n}\n</script>\n",
+        "format": "<template>\n  <div style=\"padding: 0.75rem 1rem; border: 1px solid #e0e0e0; border-radius: 10px;\">\n    <table style=\"width:100%; border-collapse:collapse; font-size:0.9rem;\">\n      <thead>\n        <tr>\n          <th style=\"width:34%;\"></th>\n          <th :style=\"head\">In</th>\n          <th :style=\"head\">Out</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td :style=\"label\">Device</td>\n          <td :style=\"cell\">NWS3</td>\n          <td :style=\"cell\">NWS1</td>\n        </tr>\n        <tr>\n          <td :style=\"label\">Time</td>\n          <td :style=\"cell\">{{ fmt(msg?.payload?.time_co2in) }}</td>\n          <td :style=\"cell\">{{ fmt(msg?.payload?.time_co2out) }}</td>\n        </tr>\n        <tr>\n          <td :style=\"label\">CO₂</td>\n          <td :style=\"big\">{{ msg?.payload?.co2in ?? '-' }} <span :style=\"unit\">ppm</span></td>\n          <td :style=\"big\">{{ msg?.payload?.co2out ?? '-' }} <span :style=\"unit\">ppm</span></td>\n        </tr>\n      </tbody>\n    </table>\n\n    <div style=\"display:flex; gap:0.5rem; margin-top:0.75rem;\">\n      <div :style=\"box\">\n        <div :style=\"boxLabel\">Delta</div>\n        <div :style=\"{ fontWeight:'bold', fontSize:'1.1rem', color: deltaColor() }\">{{ delta() }} <span :style=\"unit\">ppm</span></div>\n      </div>\n      <div :style=\"box\">\n        <div :style=\"boxLabel\">Threshold</div>\n        <div style=\"font-weight:bold; font-size:1.1rem;\">{{ msg?.payload?.threshold ?? '-' }} <span :style=\"unit\">ppm</span></div>\n      </div>\n      <div :style=\"box\">\n        <div :style=\"boxLabel\">Status</div>\n        <span :style=\"badge(msg?.payload?.status)\">{{ msg?.payload?.status ?? '-' }}</span>\n      </div>\n      <div :style=\"box\">\n        <div :style=\"boxLabel\">TP1</div>\n        <span :style=\"badge(msg?.payload?.tp1status)\">{{ msg?.payload?.tp1status ?? '-' }}</span>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      head:     { textAlign:'left', fontSize:'0.7rem', color:'grey', textTransform:'uppercase', letterSpacing:'0.05em', paddingBottom:'6px', borderBottom:'1px solid #e0e0e0' },\n      label:    { color:'grey', fontSize:'0.8rem', padding:'8px 0', borderBottom:'1px solid #f0f0f0' },\n      cell:     { textAlign:'left', padding:'8px 4px', borderBottom:'1px solid #f0f0f0' },\n      big:      { textAlign:'left', padding:'8px 4px', fontSize:'1.3rem', fontWeight:'bold' },\n      unit:     { fontSize:'0.7rem', fontWeight:'normal', color:'grey' },\n      box:      { flex:1, background:'#f7f7f7', borderRadius:'8px', padding:'6px 8px', textAlign:'center' },\n      boxLabel: { fontSize:'0.7rem', color:'grey', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:'2px' }\n    }\n  },\n  methods: {\n    fmt(t) {\n      return t ? new Date(t).toLocaleString([], { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '-'\n    },\n    delta() {\n      const p = this.msg?.payload\n      if (p?.co2in == null || p?.co2out == null) return '-'\n      return Number(p.co2out) - Number(p.co2in)\n    },\n    deltaColor() {\n      const s = this.msg?.payload?.status\n      return s === 'on' ? '#D85A30' : s === 'off' ? '#1D9E75' : 'inherit'\n    },\n    badge(v) {\n      const on = v === 'on'\n      return { fontSize:'0.8rem', padding:'2px 10px', borderRadius:'6px', fontWeight:'bold',\n               background: on ? '#1D9E7522' : '#88888822', color: on ? '#1D9E75' : 'grey' }\n    }\n  }\n}\n</script>",
         "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
@@ -4459,7 +4491,7 @@
         "name": "",
         "label": "Threshold",
         "tooltip": "",
-        "order": 1,
+        "order": 2,
         "width": 3,
         "height": "1",
         "passthru": true,

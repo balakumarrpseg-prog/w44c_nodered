@@ -33,7 +33,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from train_sensor_model import PARAMS, VALID  # same quantities / plausible ranges as training
+from trainingScripts.train_sensor_model import PARAMS, VALID  # same quantities / plausible ranges as training
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory

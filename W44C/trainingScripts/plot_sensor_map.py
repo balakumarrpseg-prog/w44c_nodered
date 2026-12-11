@@ -8,7 +8,7 @@ Key sensors are highlighted.
 Output: data/sensor_map.png
 
 Usage:
-    python plot_sensor_map.py [--key 7,16,17,21] [--out FILE]
+    python trainingScripts/plot_sensor_map.py [--key 7,16,17,21] [--out FILE]
 
 --key  show these sensors as the key sensors instead of the key column of SensorInfoRaw.csv
 """
@@ -18,7 +18,7 @@ import time
 
 import pandas as pd
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # W44C/
 os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
 
 SURFACE, INK, INK_2, GRID = '#fcfcfb', '#0b0b0b', '#52514e', '#e4e3df'

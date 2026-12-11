@@ -15,7 +15,7 @@ Validation is time-based (the last --val-days days are held out), never random,
 so the score reflects how the model does on unseen days.
 
 Usage:
-    python train_sensor_model.py [--data DIR] [--bin 5min] [--val-days 2] [--all-sensors]
+    python trainingScripts/train_sensor_model.py [--data DIR] [--bin 5min] [--val-days 2] [--all-sensors]
 """
 import argparse
 import glob
@@ -29,7 +29,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # W44C/
 os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
 
 PARAMS = {'T': 'temp', 'H': 'hum', 'Co2': 'co2'}      # SensorInfo name -> log column

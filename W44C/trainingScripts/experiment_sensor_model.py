@@ -28,7 +28,7 @@ bin; this matches live use, where the latest reading within 10 minutes is used.
 Output: printed table + data/experiments/sensor_model_experiment.csv
 
 Usage:
-    python experiment_sensor_model.py [--data trainingData] [--val-days 2]
+    python trainingScripts/experiment_sensor_model.py [--data trainingData] [--val-days 2]
 """
 import argparse
 import os
@@ -45,7 +45,7 @@ from sklearn.preprocessing import StandardScaler
 
 from train_sensor_model import MIN_ROWS, PARAMS, build_table, load_log
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # W44C/
 os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
 
 BIN = '5min'

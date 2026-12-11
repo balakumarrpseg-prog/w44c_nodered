@@ -62,7 +62,7 @@ def run_prediction(log_path, model_path, max_age=10.0):
     """Return {'time', 'inputs': {sensor: {T,H,Co2}}, 'predictions': {sensor: {T,H,Co2}}}.
     Raises PredictError on any problem."""
     if not os.path.isfile(model_path):
-        fail(f'model not found: {model_path} (run train_sensor_model.py first)')
+        fail(f'model not found: {model_path} (run trainingScripts/train_sensor_model.py first)')
     if not os.path.isfile(log_path):
         fail(f'log not found: {log_path}')
     bundle = joblib.load(model_path)

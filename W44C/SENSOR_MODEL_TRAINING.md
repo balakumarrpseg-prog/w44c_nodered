@@ -47,7 +47,7 @@ and fewer sensors with enough data, so 5 minutes was kept.
 
 The first key set (5, 7, 9, 11) was chosen by position. To choose it from the data,
 every combination of k sensors (k = 2 to 6) out of the 13 mapped sensors was tested
-(`select_key_sensors.py`; 4,082 combinations in total, 715 of them for k = 4).
+(`trainingScripts/select_key_sensors.py`; 4,082 combinations in total, 715 of them for k = 4).
 
 **Method**
 - The readings of the key sensors predict all other sensors with ridge regression
@@ -179,7 +179,7 @@ tested in such conditions. CO₂ predictions should be treated as low confidence
 
 ## 8. Further experiments (not in the production model)
 
-`experiment_sensor_model.py` tested, on the earlier key set and data up to 20 Nov, whether
+`trainingScripts/experiment_sensor_model.py` tested, on the earlier key set and data up to 20 Nov, whether
 the model improves with time features (time of day, weekend) and trend features (the key
 sensors' 15 and 30 minute averages), and with a smoothed (15 or 30 minute average) target.
 Errors against the real readings:
@@ -200,9 +200,9 @@ the real readings stays at about 0.
 
 | Step | Command | Result |
 |---|---|---|
-| Choose key sensors | `python W44C/select_key_sensors.py` | ranking and plot in `data/experiments/` |
-| Floor map | `python W44C/plot_sensor_map.py [--key 7,16,17,21]` | `data/sensor_map.png` |
-| Train | `python W44C/train_sensor_model.py [--data FOLDER]` | `data/models/sensor/model.joblib`, `metrics.csv` |
+| Choose key sensors | `python W44C/trainingScripts/select_key_sensors.py` | ranking and plot in `data/experiments/` |
+| Floor map | `python W44C/trainingScripts/plot_sensor_map.py [--key 7,16,17,21]` | `data/sensor_map.png` |
+| Train | `python W44C/trainingScripts/train_sensor_model.py [--data FOLDER]` | `data/models/sensor/model.joblib`, `metrics.csv` |
 | Predict (live) | `python W44C/predict_sensor_model.py` | JSON with key inputs and predictions |
 | Update map data | `python W44C/updateSensorInfoAI.py` | writes `SensorInfoAI.csv`, copies to `SensorInfo.csv`, appends to `ai_logs/` |
 | Compare with real data | `python W44C/compare_sensor_model.py [--plot] [--timeseries]` | error per sensor, csv and plots in `data/sensorPrediction/` |

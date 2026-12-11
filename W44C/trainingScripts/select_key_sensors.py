@@ -29,7 +29,7 @@ Output (data/experiments/):
     key_sensor_count.png        best score versus number of key sensors
 
 Usage:
-    python select_key_sensors.py [--data trainingData] [--kmin 2] [--kmax 6] [--folds 5]
+    python trainingScripts/select_key_sensors.py [--data trainingData] [--kmin 2] [--kmax 6] [--folds 5]
 """
 import argparse
 import itertools
@@ -43,7 +43,7 @@ from joblib import Parallel, delayed
 
 from train_sensor_model import build_table, load_log
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # W44C/
 os.chdir(SCRIPT_DIR)  # always run with the W44C folder as working directory
 
 BIN = '5min'
